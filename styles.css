@@ -228,6 +228,8 @@ a:focus-visible {
 }
 
 .home-tagline {
+  font-family: "Plus Jakarta Sans", "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
   text-align: center;
 }
 
@@ -306,6 +308,7 @@ a:focus-visible {
 
 .collection-banner {
   position: relative;
+  min-width: 0;
   height: 215px;
   margin: 0 25px;
   overflow: hidden;
@@ -314,6 +317,8 @@ a:focus-visible {
 }
 
 .collection-banner > img {
+  position: absolute;
+  inset: 0;
   object-position: 50% 50%;
 }
 
@@ -2211,19 +2216,60 @@ a:focus-visible {
     object-position: 50% 30%;
   }
 
+  .collaboration-cta-group {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin: 20px 25px 0;
+  }
+
   .collaboration-email {
     display: grid;
+    flex: 1;
+    min-width: 0;
     min-height: 68px;
     grid-template-columns: 27px minmax(0, 1fr) 38px;
     align-items: center;
     gap: 12px;
-    margin: 20px 25px 0;
+    margin: 0;
     padding: 10px 10px 10px 15px;
     border-radius: 17px;
     background: var(--wine);
     box-shadow: 0 9px 22px rgba(84, 22, 47, 0.18);
     color: white;
     text-decoration: none;
+  }
+
+  .collaboration-copy {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 66px;
+    padding: 8px 11px;
+    border: 1px solid #f1e8e9;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 9px 23px rgba(63, 25, 38, 0.1);
+    color: var(--wine-deep);
+    font-size: 0.72rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+      transform 160ms ease,
+      background 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .collaboration-copy > svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .collaboration-copy:active {
+    transform: scale(0.98);
   }
 
   .collaboration-email > svg {
@@ -2274,7 +2320,7 @@ a:focus-visible {
     height: 34px;
   }
 
-  .collaboration-email {
+  .collaboration-cta-group {
     margin-inline: 19px;
   }
 }
@@ -2500,11 +2546,23 @@ img[src$="food-castelvecchio.webp"] {
     padding-top: 0;
   }
 
+  .collaboration-cta-group {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+  }
+
   .collaboration-email {
     position: relative;
     z-index: 2;
     display: grid;
-    width: 100%;
+    flex: 1;
+    width: auto;
     min-width: 0;
     min-height: 70px;
     grid-template-columns: 28px minmax(0, 1fr) 42px;
@@ -2518,6 +2576,38 @@ img[src$="food-castelvecchio.webp"] {
     color: white;
     cursor: pointer;
     text-decoration: none;
+  }
+
+  .collaboration-copy {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 72px;
+    padding: 10px 13px;
+    border: 1px solid #f1e8e9;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 9px 23px rgba(63, 25, 38, 0.1);
+    color: var(--wine-deep);
+    font-size: 0.75rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+      transform 160ms ease,
+      background 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .collaboration-copy > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .collaboration-copy:active {
+    transform: scale(0.98);
   }
 
   .collaboration-email > svg {
@@ -2636,7 +2726,7 @@ img[src$="food-castelvecchio.webp"] {
     align-self: center;
   }
 
-  #contact-view .collaboration-email {
+  #contact-view .collaboration-cta-group {
     grid-column: 2;
     grid-row: 4;
     align-self: start;
@@ -2713,7 +2803,7 @@ img[src$="food-castelvecchio.webp"] {
     align-self: center;
   }
 
-  #contact-view .collaboration-email {
+  #contact-view .collaboration-cta-group {
     grid-column: 2;
     grid-row: 4;
     align-self: start;
@@ -2733,10 +2823,17 @@ img[src$="food-castelvecchio.webp"] {
     background: var(--wine-deep);
     box-shadow: 0 13px 28px rgba(84, 22, 47, 0.25);
   }
+
+  .collaboration-copy:hover {
+    transform: translateY(-2px);
+    background: #fcf5f3;
+    box-shadow: 0 12px 27px rgba(63, 25, 38, 0.15);
+  }
 }
 
 @media (min-width: 700px) and (prefers-reduced-motion: reduce) {
-  .collaboration-email {
+  .collaboration-email,
+  .collaboration-copy {
     transition: none;
   }
 }
@@ -2820,10 +2917,13 @@ img[src$="food-castelvecchio.webp"] {
     font-size: clamp(0.625rem, 0.75vw, 0.75rem);
   }
 
-  #contact-view .collaboration-email {
+  #contact-view .collaboration-cta-group {
     grid-column: 1;
     grid-row: 4;
     align-self: auto;
+  }
+
+  #contact-view .collaboration-email {
     min-height: clamp(76px, 10.5vh, 88px);
   }
 

@@ -41,7 +41,7 @@ const raccolte = {
     {
       titolo: "Valù Bakery & Cakes, Firenze (FI)",
       piattaforma: "TikTok",
-      anteprima: "./img/food-valu.jpg",
+      anteprima: "./img/food-valu.webp",
       url: "https://www.tiktok.com/@looksbymarti/video/7690891375180631329",
       embed: "https://www.tiktok.com/player/v1/7690891375180631329",
     },
@@ -198,7 +198,7 @@ const dialogTitle = document.getElementById("video-dialog-title");
 const dialogPlayer = document.getElementById("video-dialog-player");
 const dialogOriginal = document.getElementById("video-dialog-original");
 const dialogOriginalLabel = dialogOriginal.querySelector("span");
-const contactChip = document.querySelector("[data-copy-email]");
+const copyEmailButtons = document.querySelectorAll("[data-copy-email]");
 const scrollCues = document.querySelectorAll(".scroll-cue");
 const heroPhoto = document.querySelector(".hero-photo");
 const portfolio = document.getElementById("portfolio");
@@ -228,6 +228,7 @@ let currentVideo = null;
 let lastVideoTrigger = null;
 let restoreVideoFocus = true;
 let videoTransitionId = 0;
+let scrollCueRaf = 0;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -348,6 +349,7 @@ function videoCard(video) {
   image.src = video.anteprima;
   image.alt = "";
   image.loading = "lazy";
+  image.decoding = "async";
 
   const label = element("span", "video-banner__label", video.titolo);
   card.append(image, element("span", "video-banner__play"));
@@ -387,6 +389,7 @@ function viewFromHash() {
 }
 
 function updateScrollCues() {
+  scrollCueRaf = 0;
   scrollCues.forEach((cue) => {
     if (cue.closest(".view").hidden) return;
 
@@ -403,12 +406,9 @@ function updateScrollCues() {
   });
 }
 
-function fitCollectionSummary() {
-  const section = views[activeView];
-  const intro = section?.querySelector(".food-intro, .beauty-intro, .about-intro, .contact-intro");
-  if (!intro) return;
-
-  intro.style.removeProperty("font-size");
+function scheduleScrollCueUpdate() {
+  if (scrollCueRaf) return;
+  scrollCueRaf = requestAnimationFrame(updateScrollCues);
 }
 
 function startViewEntry(section) {
@@ -457,10 +457,7 @@ async function showView(view, focusHeading = false) {
   window.scrollTo(0, 0);
   viewContainer.scrollTop = 0;
   startViewEntry(views[view]);
-  requestAnimationFrame(() => {
-    fitCollectionSummary();
-    updateScrollCues();
-  });
+  scheduleScrollCueUpdate();
 
   if (focusHeading) {
     const heading = views[view].querySelector("h1, h2");
@@ -491,14 +488,23 @@ function returnHome() {
 
 function showCopyFeedback(text, trigger) {
   const feedback = element("span", "copy-float", text);
-  const heroRect = heroPhoto.getBoundingClientRect();
   const triggerRect = trigger.getBoundingClientRect();
 
   feedback.setAttribute("role", "status");
   feedback.setAttribute("aria-live", "polite");
-  feedback.style.left = `${triggerRect.left - heroRect.left + triggerRect.width / 2}px`;
-  feedback.style.top = `${triggerRect.top - heroRect.top - 8}px`;
-  heroPhoto.append(feedback);
+
+  if (heroPhoto.contains(trigger)) {
+    const heroRect = heroPhoto.getBoundingClientRect();
+    feedback.style.left = `${triggerRect.left - heroRect.left + triggerRect.width / 2}px`;
+    feedback.style.top = `${triggerRect.top - heroRect.top - 8}px`;
+    heroPhoto.append(feedback);
+  } else {
+    feedback.style.position = "fixed";
+    feedback.style.zIndex = "50";
+    feedback.style.left = `${Math.min(Math.max(triggerRect.left + triggerRect.width / 2, 72), window.innerWidth - 72)}px`;
+    feedback.style.top = `${Math.max(triggerRect.top - 8, 48)}px`;
+    document.body.append(feedback);
+  }
 
   const removeFeedback = () => feedback.remove();
   feedback.addEventListener("animationend", removeFeedback, { once: true });
@@ -530,7 +536,9 @@ async function copyEmail(event) {
   showCopyFeedback(copied ? "Copiato!" : "Impossibile copiare", trigger);
 }
 
-contactChip.addEventListener("click", copyEmail);
+copyEmailButtons.forEach((button) => {
+  button.addEventListener("click", copyEmail);
+});
 document.querySelectorAll("[data-open]").forEach((button) => {
   button.addEventListener("click", () => openView(button.dataset.open));
 });
@@ -579,18 +587,15 @@ window.addEventListener("hashchange", () => showView(viewFromHash(), true));
 window.addEventListener(
   "scroll",
   () => {
-    if (!tabletGallery.matches) updateScrollCues();
+    if (!tabletGallery.matches && !desktopGallery.matches) scheduleScrollCueUpdate();
   },
   { passive: true },
 );
-viewContainer.addEventListener("scroll", updateScrollCues, { passive: true });
+viewContainer.addEventListener("scroll", scheduleScrollCueUpdate, { passive: true });
 Object.values(galleries).forEach((gallery) =>
-  gallery.addEventListener("scroll", updateScrollCues, { passive: true }),
+  gallery.addEventListener("scroll", scheduleScrollCueUpdate, { passive: true }),
 );
-window.addEventListener("resize", () => {
-  fitCollectionSummary();
-  updateScrollCues();
-});
+window.addEventListener("resize", scheduleScrollCueUpdate, { passive: true });
 
 const initialView = viewFromHash();
 window.history.replaceState({ view: initialView, fromHome: false }, "", window.location.href);

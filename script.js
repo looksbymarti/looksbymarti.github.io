@@ -1,6 +1,30 @@
 const raccolte = {
   food: [
     {
+      titolo: "Joysweet, Torino (TO)",
+      brand: "Joysweet",
+      collaborazione: true,
+      logo: "./img/logos/joysweet.webp",
+      piattaforma: "TikTok",
+      anteprima: "./img/food-joysweet.webp",
+      url: "https://www.tiktok.com/@looksbymarti/video/7715765131925409063",
+      embed: "https://www.tiktok.com/player/v1/7715765131925409063",
+    },
+    {
+      titolo: "Halo Oriental Street Food, Torino (TO)",
+      piattaforma: "TikTok",
+      anteprima: "./img/food-halo.webp",
+      url: "https://www.tiktok.com/@looksbymarti/video/7716605248969788705",
+      embed: "https://www.tiktok.com/player/v1/7716605248969788705",
+    },
+    {
+      titolo: "La Cueva, Livorno (LI)",
+      piattaforma: "TikTok",
+      anteprima: "./img/food-la-cueva.webp",
+      url: "https://www.tiktok.com/@looksbymarti/video/7711324513786465568",
+      embed: "https://www.tiktok.com/player/v1/7711324513786465568",
+    },
+    {
       titolo: "Pomo d’Oro, Cascina (PI)",
       piattaforma: "TikTok",
       anteprima: "./img/food-pomo-doro.webp",
@@ -31,6 +55,7 @@ const raccolte = {
     {
       titolo: "Pulcinè, Livorno (LI)",
       brand: "Pulcinè",
+      collaborazione: true,
       logo: "./img/logos/pulcine.webp",
       piattaforma: "TikTok",
       anteprima: "./img/food-pulcine.webp",
@@ -47,6 +72,7 @@ const raccolte = {
     {
       titolo: "Podere Bassi, Licciana Nardi (MS)",
       brand: "Podere Bassi",
+      collaborazione: true,
       logo: "./img/logos/podere-bassi.webp",
       piattaforma: "Instagram",
       anteprima: "./img/food-podere-bassi.webp",
@@ -70,6 +96,33 @@ const raccolte = {
   ],
   beauty: [
     {
+      titolo: "Heikos x Sanrio",
+      brand: "Heikos",
+      collaborazione: true,
+      logo: "./img/logos/heikos.webp",
+      piattaforma: "Instagram",
+      anteprima: "./img/beauty-heikos-sanrio.webp",
+      url: "https://www.instagram.com/reel/Dej6hX_MvMe/",
+      embed: "https://www.instagram.com/reel/Dej6hX_MvMe/embed/",
+    },
+    {
+      titolo: "Medicube PDRN Multi Balm",
+      brand: "Medicube",
+      collaborazione: true,
+      logo: "./img/logos/medicube.webp",
+      piattaforma: "Instagram",
+      anteprima: "./img/beauty-medicube-pdrn.webp",
+      url: "https://www.instagram.com/reel/Deyz-oAMZrI/",
+      embed: "https://www.instagram.com/reel/Deyz-oAMZrI/embed/",
+    },
+    {
+      titolo: "dm Italia – Patch occhi",
+      piattaforma: "Instagram",
+      anteprima: "./img/beauty-dm-patch-occhi.webp",
+      url: "https://www.instagram.com/reel/DgaY56vNHCV/",
+      embed: "https://www.instagram.com/reel/DgaY56vNHCV/embed/",
+    },
+    {
       titolo: "OVS",
       piattaforma: "TikTok",
       anteprima: "./img/beauty-colorgram-ovs.webp",
@@ -79,6 +132,7 @@ const raccolte = {
     {
       titolo: "Medicube Zero Pore",
       brand: "Medicube",
+      collaborazione: true,
       logo: "./img/logos/medicube.webp",
       piattaforma: "TikTok",
       anteprima: "./img/beauty-medicube-zero-pore.webp",
@@ -88,6 +142,7 @@ const raccolte = {
     {
       titolo: "Stylevana SPF",
       brand: "Stylevana",
+      collaborazione: true,
       logo: "./img/logos/stylevana.webp",
       piattaforma: "Instagram",
       anteprima: "./img/beauty-stylevana-spf.webp",
@@ -108,34 +163,21 @@ const raccolte = {
       url: "https://www.tiktok.com/@looksbymarti/video/7654541025402162465",
       embed: "https://www.tiktok.com/player/v1/7654541025402162465",
     },
-    {
-      titolo: "Stylevana Centellian24",
-      brand: "Stylevana",
-      logo: "./img/logos/stylevana.webp",
-      piattaforma: "TikTok",
-      anteprima: "./img/collab-stylevana-centellian24.webp",
-      url: "https://www.tiktok.com/@looksbymarti/video/7671978105698880801",
-      embed: "https://www.tiktok.com/player/v1/7671978105698880801",
-    },
   ],
 };
 
 raccolte.contact = [
-  ...raccolte.food.filter((video) =>
-    ["Pulcinè, Livorno (LI)", "Podere Bassi, Licciana Nardi (MS)"].includes(video.titolo),
-  ),
-  ...raccolte.beauty.filter((video) =>
-    ["Medicube Zero Pore", "Stylevana SPF", "Stylevana Centellian24"].includes(video.titolo),
-  ),
+  ...raccolte.food.filter((video) => video.collaborazione),
   {
-    titolo: "IUNIK",
-    brand: "IUNIK",
-    logo: "./img/logos/iunik.webp",
+    titolo: "Panfuwa, Firenze (FI)",
+    brand: "Panfuwa",
+    logo: "./img/logos/panfuwa.webp",
     piattaforma: "TikTok",
-    anteprima: "./img/collab-iunik-sun-water.webp",
-    url: "https://www.tiktok.com/@looksbymarti/video/7660832195598093601",
-    embed: "https://www.tiktok.com/player/v1/7660832195598093601",
+    anteprima: "./img/collab-panfuwa.webp",
+    url: "https://www.tiktok.com/@looksbymarti/video/7705362710002781472",
+    embed: "https://www.tiktok.com/player/v1/7705362710002781472",
   },
+  ...raccolte.beauty.filter((video) => video.collaborazione),
 ];
 
 const email = "looksbymarti@gmail.com";

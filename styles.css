@@ -510,7 +510,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   height: 44px;
-  max-width: calc(100% - 80px);
+  max-width: calc(100% - 20px);
   padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 22px;
@@ -527,13 +527,9 @@ a:focus-visible {
   object-fit: contain;
 }
 
-/* Optical size: the script and stacked logos need more height to read as large as the others. */
-.video-banner__logo > img[src$="podere-bassi.webp"] {
+/* Optical sizing for logos with fine lettering or a compact symbol. */
+.video-banner__logo > img:is([src$="podere-bassi.webp"], [src$="joysweet.webp"], [src$="panfuwa.webp"]) {
   height: 26px;
-}
-
-.video-banner__logo > img[src$="iunik.webp"] {
-  height: 21px;
 }
 
 .video-dialog {
@@ -1433,7 +1429,7 @@ a:focus-visible {
     top: 6px;
     left: 6px;
     height: 32px;
-    max-width: calc(100% - 64px);
+    max-width: calc(100% - 12px);
     padding: 0 10px;
     border-radius: 16px;
   }
@@ -1442,13 +1438,10 @@ a:focus-visible {
     height: 12px;
   }
 
-  .phone-mockup .video-banner__logo > img[src$="podere-bassi.webp"] {
+  .phone-mockup .video-banner__logo > img:is([src$="podere-bassi.webp"], [src$="joysweet.webp"], [src$="panfuwa.webp"]) {
     height: 18px;
   }
 
-  .phone-mockup .video-banner__logo > img[src$="iunik.webp"] {
-    height: 15px;
-  }
   .collection-media .scroll-cue {
     position: absolute;
     left: 50%;
